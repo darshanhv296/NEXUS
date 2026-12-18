@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXUS 296 — Local PC Security Console</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192234;
+      --border: #27324a;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand { font-size: 16px; font-weight: 700; padding: 6px 10px 14px; color: #fff; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .brand small { display: block; font-size: 11px; color: var(--ok); font-weight: 500; margin-top: 2px; }
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: rgba(59,130,246,0.18); color: #fff; font-weight: 600; }
+    .main { flex: 1; padding: 20px 24px; overflow-x: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); }
+    .badge.ok { color: var(--ok); border-color: rgba(16,185,129,0.4); }
+    .badge.warn { color: var(--warn); border-color: rgba(245,158,11,0.4); }
+    .badge.danger { color: var(--danger); border-color: rgba(239,68,68,0.4); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .card .val { font-size: 20px; font-weight: 700; color: #fff; word-break: break-word; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 12px; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn.danger { background: var(--danger); }
+    .btn.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    input, select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .login-wrap { max-width: 380px; margin: 90px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+    .hidden { display: none !important; }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+    .mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap hidden">
+    <h2 style="margin-top:0">NEXUS 296 Security Console</h2>
+    <p class="muted" id="fileHint">Opening local PC agent dashboard...</p>
+    <form id="loginForm" class="hidden">
+      <div style="margin-bottom:12px">
+        <input id="passcodeInput" type="password" placeholder="Local dashboard passcode" style="width:100%" />
+      </div>
+      <button type="submit" class="btn" style="width:100%">Unlock Local Dashboard</button>
+      <p id="loginError" style="color:var(--danger);font-size:12px;margin-top:10px"></p>
+    </form>
+  </div>
+
+  <div id="appView" class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        NEXUS 296
+        <small>127.0.0.1 Local Console</small>
+      </div>
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="devices">Devices</button>
+      <button class="nav-btn" data-tab="requests">Connection Requests</button>
+      <button class="nav-btn" data-tab="network">Network &amp; Tunneling</button>
+      <button class="nav-btn" data-tab="security">Auth &amp; Security</button>
+      <button class="nav-btn" data-tab="activity">Live Activity</button>
+      <button class="nav-btn" data-tab="terminals">Terminal Sessions</button>
+      <button class="nav-btn" data-tab="apps">Applications</button>
+      <button class="nav-btn" data-tab="transfers">File Transfers</button>
+      <button class="nav-btn" data-tab="database">Database &amp; History</button>
+      <button class="nav-btn" data-tab="health">System Health</button>
+      <button class="nav-btn" data-tab="reports">Audit Reports</button>
+      <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
+        <button id="logoutBtn" class="btn secondary" style="width:100%">Lock / Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <strong id="pageTitle">Overview</strong>
+          <span id="liveStatusBadge" class="badge ok" style="margin-left:8px">Live</span>
+        </div>
+        <div class="muted" id="lastUpdatedText">Last update: -</div>
+      </div>
+
+      <div id="tabContent"></div>
+    </main>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      window.location.replace("http://127.0.0.1:29600/dashboard");
+    }
+  </script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

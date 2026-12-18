@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REMOTE296 v2.0 WebSocket Message Schemas",
+  "definitions": {
+    "AgentRequest": {
+      "type": "object",
+      "required": ["protocol", "version", "request_id", "session_id", "action", "payload"],
+      "properties": {
+        "protocol": { "const": "REMOTE296" },
+        "version": { "const": "2.0" },
+        "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "session_id": { "type": ["string", "null"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "payload": { "type": "object" },
+        "confirmation_token": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "AgentResponse": {
+      "type": "object",
+      "required": ["protocol", "version", "request_id", "ok", "action", "data", "error", "timestamp"],
+      "properties": {
+        "protocol": { "const": "REMOTE296" },
+        "version": { "const": "2.0" },
+        "request_id": { "type": "string" },
+        "ok": { "type": "boolean" },
+        "action": { "type": "string" },
+        "data": { "type": ["object", "array", "null"] },
+        "error": {
+          "type": ["object", "null"],
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "EventMessage": {
+      "type": "object",
+      "required": ["protocol", "version", "type", "event_type", "data", "timestamp"],
+      "properties": {
+        "protocol": { "const": "REMOTE296" },
+        "version": { "const": "2.0" },
+        "type": { "const": "event" },
+        "event_type": {
+          "enum": [
+            "screen.frame",
+            "desktop.changed",
+            "task.progress",
+            "task.completed",
+            "app.state_changed",
+            "connection.heartbeat",
+            "security.event"
+          ]
+        },
+        "data": { "type": "object" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

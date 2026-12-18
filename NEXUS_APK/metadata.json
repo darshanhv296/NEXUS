@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS",
+  "description": "NEXUS (NEXUS 296) — Secure Remote PC Control, Applications, Terminal, and Live Desktop Android client connecting to authorized Windows computers over an encrypted relay service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-pc-agent"
+version = "2.0.0"
+description = "NEXUS Headless Windows Remote Control Agent & Service Controller"
+requires-python = ">=3.11"
+
+[project.scripts]
+nexus = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "agent", "cli", "config"]
+packages = ["core", "engines", "gateway", "server", "storage"]

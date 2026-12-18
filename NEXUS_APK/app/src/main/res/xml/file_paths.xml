@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path
+        name="nexus_external_downloads"
+        path="Download/" />
+    <external-files-path
+        name="nexus_external_root"
+        path="." />
+    <files-path
+        name="nexus_internal_downloads"
+        path="downloads/" />
+    <cache-path
+        name="nexus_cache_downloads"
+        path="downloads/" />
+</paths>

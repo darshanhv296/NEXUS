@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NEXUS</string>
+    <string name="brand_wordmark">NEXUS 296</string>
+    <string name="brand_subtitle">Remote PC Control</string>
+    <string name="brand_symbol">296</string>
+
+    <!-- Primary 5-Tab Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_remote">Desktop</string>
+    <string name="nav_applications">Apps</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Contextual Secondary Destinations -->
+    <string name="nav_live_desktop">Live Desktop</string>
+    <string name="nav_live_app">Live App</string>
+    <string name="nav_app_output">App Output</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_activity">Diagnostics</string>
+
+    <!-- Connection States -->
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_disconnected">Server Offline</string>
+    <string name="status_service_online">Server Online</string>
+    <string name="status_auth_required">Password Required</string>
+    <string name="status_pairing_required">Pairing Required</string>
+    <string name="status_pc_online">Online</string>
+    <string name="status_pc_offline">Offline</string>
+    <string name="status_session_encrypted">Connected</string>
+    <string name="status_session_unencrypted">Not Connected</string>
+
+    <!-- Actions -->
+    <string name="action_connect">Connect</string>
+    <string name="action_connect_server">Connect to Server</string>
+    <string name="action_connect_computer">Connect to PC</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_emergency_disconnect">Emergency Disconnect</string>
+    <string name="action_test_connection">Test Server</string>
+    <string name="action_save">Save</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_pair">Pair Device</string>
+    <string name="action_unpair">Unlink PC</string>
+    <string name="action_execute">Execute</string>
+    <string name="action_upload">Upload</string>
+    <string name="action_download">Download</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_import_credentials">Import Security File</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_relay_banner">NEXUS 296 connection status header</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+    <string name="cd_emergency_disconnect">Disconnect session</string>
+    <string name="cd_refresh_screen">Refresh desktop screen</string>
+    <string name="cd_refresh_devices">Refresh devices list</string>
+    <string name="cd_navigate_up">Navigate to parent folder</string>
+    <string name="cd_clear_logs">Clear activity logs</string>
+    <string name="cd_more_navigation">Open navigation</string>
+
+    <!-- Security Notice -->
+    <string name="security_fail_closed_notice">Connect to an online paired PC from Home or Devices to unlock NEXUS 296 remote controls.</string>
+
+    <!-- Configurable 3-Digit Rotation Pattern -->
+    <string name="rotation_pattern_title">3-Digit Rotation Pattern</string>
+    <string name="rotation_pattern_subtitle">Customize the 3-digit sequence (digits 1\u20139) used for security file verification.</string>
+    <string name="rotation_pattern_input_label">3-Digit Pattern (1\u20139)</string>
+    <string name="rotation_pattern_validation_error">Enter exactly 3 digits using numbers 1\u20139. Zero is not allowed.</string>
+    <string name="rotation_pattern_updated">Rotation pattern updated successfully.</string>
+    <string name="rotation_pattern_restore_default">Restore Default</string>
+    <string name="rotation_pattern_status_default">Default Active</string>
+    <string name="rotation_pattern_status_custom">Custom Active</string>
+    <string name="rotation_pattern_compat_default">Standard default sequence active.</string>
+    <string name="rotation_pattern_compat_custom">Custom sequence active. Ensure your PC Agent uses the exact same 3-digit pattern before connecting.</string>
+
+    <!-- Relay Registration & Revocation Recovery -->
+    <string name="identity_revoked_banner_title">Device Identity Revoked</string>
+    <string name="identity_revoked_banner_body">This device identity was revoked by the relay server. Rotate your device identity to generate a new key, reconnect, and re-pair with your computers.</string>
+    <string name="action_reset_device_identity">Reset Device Identity</string>
+    <string name="identity_rotation_repair_notice">Rotating your device identity generates a new Ed25519 key and requires re-pairing with your computers.</string>
+</resources>

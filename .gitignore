@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+password.txt
+pass.txt
+pass2.txt
+manual_password.json
+*.secret
+*.key
+*.pem
+*.dpapi
+*.keystore
+*.jks
+*.apk
+
+# Runtime Storage & Databases
+NEXUS_PC/storage/secrets/
+NEXUS_PC/storage/logs/
+NEXUS_PC/storage/captures/
+NEXUS_PC/storage/.keystore
+NEXUS_PC/storage/database/*.db*
+NEXUS_PC/storage/agent.pid
+NEXUS_PC/storage/agent.stop
+NEXUS_PC/storage/heartbeat.json
+NEXUS_SERVER/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python & Gradle Build/Cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.dist/
+*.egg-info/
+.gradle/
+.kotlin/
+build/
+NEXUS_APK/app/build/
+
+# IDE
+.vscode/
+.idea/

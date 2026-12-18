@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+pass.txt
+pass2.txt
+password.txt
+nexus_pc/password.txt
+manual_password.json
+*.egg-info/
+*.secret
+*.key
+*.pem
+*.dpapi
+storage/.keystore
+storage/.keystore/
+storage/secrets/
+storage/certs/
+
+# REMOTE 296 Runtime Data
+storage/logs/
+storage/database/*.db
+storage/database/*.db-wal
+storage/database/*.db-shm
+storage/captures/
+storage/agent.pid
+storage/agent.stop
+storage/heartbeat.json
+
+# IDE
+.vscode/
+.idea/

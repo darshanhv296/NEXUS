@@ -1,0 +1,183 @@
+{
+  "policy_version": 1,
+  "default_action": "deny",
+  "commands": [
+    {
+      "id": "nav.cd",
+      "names": ["cd", "chdir", "set-location"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 5,
+      "max_output_bytes": 16384,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "nav.pwd",
+      "names": ["pwd", "get-location"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 5,
+      "max_output_bytes": 16384,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "nav.dir",
+      "names": ["dir", "ls", "get-childitem"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 15,
+      "max_output_bytes": 262144,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "nav.tree",
+      "names": ["tree"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 15,
+      "max_output_bytes": 262144,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "sys.whoami",
+      "names": ["whoami", "whoami.exe"],
+      "handler": "executable",
+      "executable": "whoami",
+      "permission": "command.run",
+      "timeout_sec": 10,
+      "max_output_bytes": 16384,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "sys.hostname",
+      "names": ["hostname", "hostname.exe"],
+      "handler": "executable",
+      "executable": "hostname",
+      "permission": "command.run",
+      "timeout_sec": 10,
+      "max_output_bytes": 16384,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "sys.where_python",
+      "names": ["where", "where.exe"],
+      "handler": "executable",
+      "executable": "where",
+      "allowed_args": ["python", "python.exe"],
+      "permission": "command.run",
+      "timeout_sec": 10,
+      "max_output_bytes": 16384,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "sys.get_process",
+      "names": ["get-process"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 10,
+      "max_output_bytes": 131072,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "sys.get_service",
+      "names": ["get-service"],
+      "handler": "internal",
+      "executable": null,
+      "permission": "command.run",
+      "timeout_sec": 10,
+      "max_output_bytes": 131072,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "git.readonly",
+      "names": ["git", "git.exe"],
+      "handler": "executable",
+      "executable": "git",
+      "subcommands": ["--version", "status", "log", "diff", "branch", "rev-parse", "show"],
+      "permission": "command.run",
+      "timeout_sec": 60,
+      "max_output_bytes": 524288,
+      "allow_child_processes": false,
+      "requires_confirmation": false
+    },
+    {
+      "id": "python.restricted",
+      "names": ["python", "python.exe", "python3"],
+      "handler": "executable",
+      "executable": "python",
+      "allowed_modules": ["pytest", "unittest", "compileall"],
+      "permission": "command.run",
+      "timeout_sec": 300,
+      "max_output_bytes": 1048576,
+      "allow_child_processes": true,
+      "requires_confirmation": false
+    },
+    {
+      "id": "test.pytest",
+      "names": ["pytest", "pytest.exe"],
+      "handler": "executable",
+      "executable": "python",
+      "permission": "command.run",
+      "timeout_sec": 300,
+      "max_output_bytes": 1048576,
+      "allow_child_processes": true,
+      "requires_confirmation": false
+    },
+    {
+      "id": "build.gradle",
+      "names": ["gradle", "gradlew", "gradlew.bat", ".\\gradlew.bat", "./gradlew"],
+      "handler": "executable",
+      "executable": "gradle",
+      "allowed_tasks": [
+        "test",
+        "testDebugUnitTest",
+        "compileDebugKotlin",
+        "compileDebugUnitTestKotlin",
+        "assembleDebug",
+        "check",
+        "tasks"
+      ],
+      "permission": "command.run",
+      "timeout_sec": 300,
+      "max_output_bytes": 1048576,
+      "allow_child_processes": true,
+      "requires_confirmation": false
+    },
+    {
+      "id": "build.npm",
+      "names": ["npm_test", "npm_build", "npm_lint"],
+      "handler": "executable",
+      "executable": "npm",
+      "permission": "command.run",
+      "timeout_sec": 300,
+      "max_output_bytes": 1048576,
+      "allow_child_processes": true,
+      "requires_confirmation": false
+    },
+    {
+      "id": "pkg.pip_install",
+      "names": ["dependency_install"],
+      "handler": "executable",
+      "executable": "python",
+      "permission": "command.dependency_install",
+      "timeout_sec": 300,
+      "max_output_bytes": 524288,
+      "allow_child_processes": true,
+      "requires_confirmation": true
+    }
+  ]
+}
