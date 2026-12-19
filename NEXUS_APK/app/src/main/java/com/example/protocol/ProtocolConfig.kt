@@ -4,14 +4,14 @@ package com.example.protocol
  * REMOTE296 v2.0 Authoritative Protocol Configuration.
  *
  * Strictly aligned with Render `server.py` and Windows PC Agent (`REMOTE_296_AGENT`).
- * Transport: Outbound TLS WebSocket (`wss://arc-link-kwkq.onrender.com/ws`), UTF-8 JSON text frames
+ * Transport: Outbound TLS WebSocket (`wss://your-relay.onrender.com/ws`), UTF-8 JSON text frames
  * only (maximum 65,536 bytes per frame; binary WebSocket frames are unsupported over Render).
  */
 object ProtocolConfig {
     const val APP_VERSION = "2.0.0"
     const val PROTOCOL_NAME = "REMOTE296"
     const val PROTOCOL_VERSION = "2.0"
-    const val DEFAULT_RELAY_URL = "wss://arc-link-kwkq.onrender.com/ws"
+    const val DEFAULT_RELAY_URL = "wss://your-relay.onrender.com/ws"
     const val DEFAULT_PC_PROJECT = "__pc__"
     const val DEFAULT_TERMINAL_CWD = """C:\Users\Darshan H V"""
     const val MIN_TERMINAL_LIST_SYNC_INTERVAL_MS = 2_000L

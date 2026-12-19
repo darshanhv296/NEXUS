@@ -148,10 +148,10 @@ class Remote296SecurityAndProtocolTest {
         val allowedLocalWs = UrlValidator.validateRelayUrl("ws://127.0.0.1:8080/ws", allowLocalInsecureWs = true)
         assertTrue(allowedLocalWs is UrlValidationResult.Valid)
 
-        val blockedRemoteWs = UrlValidator.validateRelayUrl("ws://arc-link-kwkq.onrender.com/ws", allowLocalInsecureWs = true)
+        val blockedRemoteWs = UrlValidator.validateRelayUrl("ws://your-relay.onrender.com/ws", allowLocalInsecureWs = true)
         assertTrue(blockedRemoteWs is UrlValidationResult.Invalid)
 
-        val blockedCreds = UrlValidator.validateRelayUrl("wss://user:pass@arc-link-kwkq.onrender.com/ws", allowLocalInsecureWs = false)
+        val blockedCreds = UrlValidator.validateRelayUrl("wss://user:pass@your-relay.onrender.com/ws", allowLocalInsecureWs = false)
         assertTrue(blockedCreds is UrlValidationResult.Invalid)
     }
 

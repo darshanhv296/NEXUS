@@ -899,21 +899,21 @@ class NexusFinalUpgradeReliabilityAndSecurityTest {
 
         // Query parameters, fragments, and userInfo must be rejected on both wss:// and ws://
         val queryUrl = UrlValidator.validateRelayUrl(
-            rawUrl = "wss://arc-link-kwkq.onrender.com/ws?token=leak123",
+            rawUrl = "wss://your-relay.onrender.com/ws?token=leak123",
             allowLocalInsecureWs = false,
             allowCleartextBuild = false
         )
         assertTrue(queryUrl is UrlValidationResult.Invalid)
 
         val fragmentUrl = UrlValidator.validateRelayUrl(
-            rawUrl = "wss://arc-link-kwkq.onrender.com/ws#secret",
+            rawUrl = "wss://your-relay.onrender.com/ws#secret",
             allowLocalInsecureWs = false,
             allowCleartextBuild = false
         )
         assertTrue(fragmentUrl is UrlValidationResult.Invalid)
 
         val userInfoUrl = UrlValidator.validateRelayUrl(
-            rawUrl = "wss://user:pass@arc-link-kwkq.onrender.com/ws",
+            rawUrl = "wss://user:pass@your-relay.onrender.com/ws",
             allowLocalInsecureWs = false,
             allowCleartextBuild = false
         )
@@ -930,8 +930,8 @@ class NexusFinalUpgradeReliabilityAndSecurityTest {
 
         // Log sanitizer strips queries, credentials, and fragments
         assertEquals(
-            "wss://arc-link-kwkq.onrender.com/ws",
-            UrlValidator.sanitizeUrlForLog("wss://u:p@arc-link-kwkq.onrender.com/ws?token=abc#frag")
+            "wss://your-relay.onrender.com/ws",
+            UrlValidator.sanitizeUrlForLog("wss://u:p@your-relay.onrender.com/ws?token=abc#frag")
         )
     }
 
@@ -958,7 +958,7 @@ class NexusFinalUpgradeReliabilityAndSecurityTest {
         assertTrue(formatted.contains("safe_field=ok"))
 
         val reasonWithUrl = AuthDiagnosticsLogger.safeThrowableReason(
-            RuntimeException("Failed connecting to wss://arc-link-kwkq.onrender.com/ws?token=xyz")
+            RuntimeException("Failed connecting to wss://your-relay.onrender.com/ws?token=xyz")
         )
         assertEquals("RuntimeException", reasonWithUrl)
 

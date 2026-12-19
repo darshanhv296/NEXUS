@@ -153,7 +153,7 @@ class NexusCrossProjectContractTest {
         suspend fun establishV2Session(clearFramesAfterHandshake: Boolean = true) {
             prefs.clearAuthCooldown()
             prefs.clearPersistedDynamicRotationState()
-            prefs.saveRelayConfig("wss://arc-link-kwkq.onrender.com/ws", allowLocalWs = false)
+            prefs.saveRelayConfig("wss://your-relay.onrender.com/ws", allowLocalWs = false)
             prefs.setHasRegisteredWithRelay(false)
             prefs.setSelectedDeviceId(pcId)
             assertTrue(repo.importPasswordFileBytes(passFileBytes(), "pass.txt").isSuccess)
@@ -166,7 +166,7 @@ class NexusCrossProjectContractTest {
             listener.onOpen(
                 ws,
                 Response.Builder()
-                    .request(Request.Builder().url("https://arc-link-kwkq.onrender.com/ws").build())
+                    .request(Request.Builder().url("https://your-relay.onrender.com/ws").build())
                     .protocol(okhttp3.Protocol.HTTP_1_1)
                     .code(101)
                     .message("Switching Protocols")

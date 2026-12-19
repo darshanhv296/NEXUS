@@ -33,7 +33,7 @@ def test_render_env_configuration_loading(tmp_path: Path, monkeypatch: pytest.Mo
         "REMOTE296_ENV=production\n"
         "CONNECTION_MODE=render\n"
         "RENDER_ENABLED=true\n"
-        "RENDER_SERVER_URL=wss://arc-link-kwkq.onrender.com/ws\n"
+        "RENDER_SERVER_URL=wss://your-relay.onrender.com/ws\n"
         "RENDER_DEVICE_ID=pc_296_env_test\n"
         f"ROTATING_PASSWORD_FILE={pass_file}\n"
         "ROTATING_CREDENTIAL_MODE=enabled\n"
@@ -47,7 +47,7 @@ def test_render_env_configuration_loading(tmp_path: Path, monkeypatch: pytest.Mo
         assert cfg.env == "production"
         assert cfg.connection_mode == "render"
         assert cfg.render_enabled is True
-        assert cfg.render_server_url == "wss://arc-link-kwkq.onrender.com/ws"
+        assert cfg.render_server_url == "wss://your-relay.onrender.com/ws"
         assert cfg.render_device_id == "pc_296_env_test"
         assert cfg.rotating_password_file == pass_file.resolve()
     finally:

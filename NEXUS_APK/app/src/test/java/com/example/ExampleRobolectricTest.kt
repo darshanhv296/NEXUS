@@ -37,7 +37,7 @@ class ExampleRobolectricTest {
         assertEquals("296", context.getString(R.string.brand_symbol))
 
         // Internal protocol identifiers and Render URL remain strictly aligned with REMOTE296 v2.0
-        assertEquals("wss://arc-link-kwkq.onrender.com/ws", ProtocolConfig.DEFAULT_RELAY_URL)
+        assertEquals("wss://your-relay.onrender.com/ws", ProtocolConfig.DEFAULT_RELAY_URL)
         assertEquals("register_apk", ProtocolConfig.MessageType.REGISTER_APK)
         assertEquals("first_connection_pairing_request", ProtocolConfig.MessageType.FIRST_CONNECTION_PAIRING_REQUEST)
         assertEquals("encrypted_message", ProtocolConfig.MessageType.ENCRYPTED_MESSAGE)
